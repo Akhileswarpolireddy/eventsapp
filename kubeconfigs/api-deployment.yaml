@@ -5,7 +5,7 @@ metadata:
    app: events-api
  name: events-api
 spec:
- replicas: 1
+ replicas: 3 # tells deployment to run 1 pod matching the template
  selector:
    matchLabels:
      app: events-api
@@ -17,9 +17,19 @@ spec:
        ver: v1.0
    spec:
      containers:
-     - image: akhil1399/events-api:v1.0 
+     - image: akhil1399/events-api:v1.0
        name: events-api
        ports:
        - containerPort: 8082
-
-        
+       env:
+       - name: DBHOST
+         value: "database-server-mariadb.default"
+       - name: DBUSER
+         value: "root"
+       - name: DBPASSWORD
+         valueFrom:
+           secretKeyRef:
+             name: database-server-mariadb
+             key: mariadb-root-password
+       - name: DBDATABASE
+         value: "events_db"
