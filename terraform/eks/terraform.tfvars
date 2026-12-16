@@ -1,10 +1,8 @@
 project = "events-app"
 
-region = "us-east-2"
-username = "put-your-aws-username-here"
+region = "us-east-1"
+username = "dsouser102"
 
-events-api-container = "your-docker-hub-id/events-api:v1.0"
-events-website-container = "your-docker-hub-id/events-website:v1.0"
-events-db-init-container = "your-docker-hub-id/db-init:v1.0"
-
-
+events-api-container = "akhil1399/events-api:v1.0"
+events-website-container = "akhil1399/events-website:v1.0"
+events-db-init-container = "akhil1399/db-init:v1.0"
